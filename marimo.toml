@@ -1,0 +1,6 @@
+# Copied to ~/.config/marimo/marimo.toml in the image.
+[runtime]
+# Re-run affected cells when an imported .py module changes on disk.
+auto_reload = "autorun"
+
+# AI is used through Claude Code via marimo pair (no API key needed here).

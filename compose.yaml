@@ -1,0 +1,23 @@
+services:
+  marimo:
+    build: .
+    init: true
+    environment:
+      MPLBACKEND: Agg           # scripts/REPL: no GUI window; plt.show() is a no-op, use plt.savefig('output/x.png')
+    ports:
+      - "127.0.0.1:2718:2718"   # reachable only from this computer
+    volumes:
+      - .:/workspace            # live bind mount: edits on either side show up immediately
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:2718/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    develop:
+      watch:                    # `docker compose up --watch` rebuilds when these change
+        - action: rebuild
+          path: requirements.txt
+        - action: rebuild
+          path: Dockerfile
+        - action: rebuild
+          path: marimo.toml

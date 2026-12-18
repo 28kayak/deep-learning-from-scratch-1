@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+dataset/*
+!dataset/.gitkeep
+assets/*
+!assets/.gitkeep
+output/*
+!output/.gitkeep

@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+dataset/*
+!dataset/.gitkeep
+output/*
+!output/.gitkeep
+_to_delete/*
+__marimo__/session/*
+.DS_Store
+**/__marimo__/session/
