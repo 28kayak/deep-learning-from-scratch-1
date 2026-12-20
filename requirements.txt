@@ -2,3 +2,9 @@ numpy>=2,<3
 matplotlib>=3.9
 pillow>=10
 marimo
+# search index (scripts/build_index.py); torch is CPU-only, see Dockerfile
+torch
+transformers
+pymilvus
+milvus-lite
+pymupdf          # page previews in rag_book.py

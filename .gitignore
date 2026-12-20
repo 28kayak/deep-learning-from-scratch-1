@@ -9,3 +9,4 @@ _to_delete/*
 __marimo__/session/*
 .DS_Store
 **/__marimo__/session/
+.cache/

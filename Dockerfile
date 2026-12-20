@@ -8,7 +8,7 @@ ENV PYTHONUNBUFFERED=1 \
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
 COPY requirements.txt /tmp/requirements.txt
-RUN uv pip install -r /tmp/requirements.txt
+RUN uv pip install --torch-backend cpu -r /tmp/requirements.txt
 
 ARG UID=1000
 RUN useradd -m -u ${UID} app

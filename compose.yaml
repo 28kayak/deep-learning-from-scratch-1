@@ -4,6 +4,7 @@ services:
     init: true
     environment:
       MPLBACKEND: Agg           # scripts/REPL: no GUI window; plt.show() is a no-op, use plt.savefig('output/x.png')
+      HF_HOME: /workspace/.cache/huggingface   # model downloads persist in the project folder (git-ignored)
     ports:
       - "127.0.0.1:2718:2718"   # reachable only from this computer
     volumes:

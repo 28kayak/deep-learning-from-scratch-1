@@ -7,3 +7,4 @@ assets/*
 !assets/.gitkeep
 output/*
 !output/.gitkeep
+.cache

@@ -111,7 +111,7 @@ def clean(s: str) -> str:
 def is_code(text: str) -> bool:
     body = text.split("#", 1)[0].strip()   # comments may be Japanese
     if not body:
-        return False
+        return text.startswith("#")        # a lone "# comment" line (prose never starts with #)
     ascii_ratio = sum(c.isascii() for c in body) / len(body)
     return ascii_ratio >= 0.9 and bool(
         re.search(r"[=():\[\]]|^>>>|\b(import|return|else|print)\b", body))
